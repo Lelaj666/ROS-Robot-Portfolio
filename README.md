@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**鲁江龙 | Robotics & AI Engineer**
+**lelaj | Robotics & AI Engineer**
 
 ROS开发 | 导航规划 | 多传感器融合 | 机械臂控制 | 边缘AI部署 | 具身智能
 
