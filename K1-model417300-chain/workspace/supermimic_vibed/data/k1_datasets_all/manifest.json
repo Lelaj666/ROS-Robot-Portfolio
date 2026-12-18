@@ -1,0 +1,99 @@
+{
+  "robot": "k1",
+  "quaternion_order": "xyzw",
+  "joint_names": [
+    "AAHead_yaw",
+    "Head_pitch",
+    "ALeft_Shoulder_Pitch",
+    "Left_Shoulder_Roll",
+    "Left_Elbow_Pitch",
+    "Left_Elbow_Yaw",
+    "ARight_Shoulder_Pitch",
+    "Right_Shoulder_Roll",
+    "Right_Elbow_Pitch",
+    "Right_Elbow_Yaw",
+    "Left_Hip_Pitch",
+    "Left_Hip_Roll",
+    "Left_Hip_Yaw",
+    "Left_Knee_Pitch",
+    "Left_Ankle_Pitch",
+    "Left_Ankle_Roll",
+    "Right_Hip_Pitch",
+    "Right_Hip_Roll",
+    "Right_Hip_Yaw",
+    "Right_Knee_Pitch",
+    "Right_Ankle_Pitch",
+    "Right_Ankle_Roll"
+  ],
+  "clips": {
+    "g1__right_kick__bf0641c744bd.csv": {
+      "source_robot": "g1",
+      "quaternion_order": "wxyz",
+      "source_fk_max_position_error": 5.157525557741849e-07,
+      "source_joint_order": "isaaclab_breadth_first",
+      "source_body_indices": [
+        0,
+        9,
+        4,
+        10,
+        18,
+        5,
+        11,
+        19,
+        16,
+        22,
+        28,
+        17,
+        23,
+        29
+      ],
+      "source_fps": 50.0,
+      "target_fps": 50.0,
+      "output_frames": 612,
+      "fps": 50.0,
+      "source_file": "Motion Dataset/Unitree G1/right_kick.npz",
+      "source_sha256": "7bddff4e9339349b1fb7522a293dd89b457a8a55409871e94b01910cbcdfaba2",
+      "config_id": "03754b8a53273170a1834c5b62e4493419dd6a8897e2a2033482ec40d3c8e7a7",
+      "retarget_metrics": {
+        "root_scale": 0.6969935876350274,
+        "position_rmse_m": 0.024124404415488243,
+        "max_root_ik_adjustment_m": 0.06375422328710556,
+        "foot_position_rmse_m": 0.001587073551490903,
+        "hand_position_rmse_m": 0.01478640828281641,
+        "max_position_error_m": 0.12084412574768066,
+        "max_rate_limit_adjustment_rad": 0.0,
+        "minimum_sole_height_m": 0.0020000003278255463,
+        "max_joint_speed_rad_s": 23.928630828857422,
+        "max_ground_correction_m": 0.02732454612851143
+      }
+    }
+  },
+  "dataset_root": "/workspace/datasets",
+  "source_motion_count": 25,
+  "requested_motion_count": 25,
+  "excluded_non_motion_csv": [],
+  "retarget_config": {
+    "version": 1,
+    "iterations": 30,
+    "batch_size": 512,
+    "fps": 50.0,
+    "target_model_sha256": "877ede1676b28043f29d73dc99803252a2fcaf6409ec31caad7528529b345c3a",
+    "source_model_sha256": {
+      "g1": "85a25128d42ad3cc8dd071c089806a2773a59ee0689edcc646aeb0201ae8f4c8",
+      "t1": "a8e94de220db9127408e758f6ac207287e91d21f0034ccae19a561633ac141a0"
+    },
+    "retarget_code_sha256": "1e335acb88c04953ca7f904e2ea40d939be22b3650c2bccb362ba6870fa12d08",
+    "importer_code_sha256": "88e251e3fa8b17c5c2df2f626f2c58048ce896ad43d73717b9de2f077025a4a0"
+  },
+  "status": "complete",
+  "completed_motion_count": 25,
+  "total_control_frames": 5885,
+  "elapsed_seconds": 167.98,
+  "duration_hours": 0.03255555555555556,
+  "excluded_source_directories": [
+    "Motion Dataset/Unitree G1/OmniContact-Soccer"
+  ],
+  "motion_count": 1,
+  "total_frames": 612,
+  "extraction_note": "Filtered catalog containing only the reference consumed by model_417300 ancestry."
+}

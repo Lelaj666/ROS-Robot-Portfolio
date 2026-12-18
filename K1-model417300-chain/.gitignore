@@ -1,0 +1,13 @@
+# Training logs & TensorBoard events (~5.4GB, incl. 20 files >100MB,
+# which exceed GitHub's 100MB single-file limit). Kept locally, not pushed.
+workspace/RoboNaldo/logs/
+**/events.out.tfevents.*
+*.log
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

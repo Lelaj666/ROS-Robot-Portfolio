@@ -1,0 +1,39 @@
+{
+  "robot": "k1",
+  "status": "complete",
+  "quaternion_order": "xyzw",
+  "joint_names": [
+    "AAHead_yaw",
+    "Head_pitch",
+    "ALeft_Shoulder_Pitch",
+    "Left_Shoulder_Roll",
+    "Left_Elbow_Pitch",
+    "Left_Elbow_Yaw",
+    "ARight_Shoulder_Pitch",
+    "Right_Shoulder_Roll",
+    "Right_Elbow_Pitch",
+    "Right_Elbow_Yaw",
+    "Left_Hip_Pitch",
+    "Left_Hip_Roll",
+    "Left_Hip_Yaw",
+    "Left_Knee_Pitch",
+    "Left_Ankle_Pitch",
+    "Left_Ankle_Roll",
+    "Right_Hip_Pitch",
+    "Right_Hip_Roll",
+    "Right_Hip_Yaw",
+    "Right_Knee_Pitch",
+    "Right_Ankle_Pitch",
+    "Right_Ankle_Roll"
+  ],
+  "clips": {
+    "k1_right_kick.csv": {
+      "display_name": "右脚踢球 · 已选模型 417300",
+      "source_robot": "k1",
+      "source_file": "k1_right_kick.csv",
+      "fps": 50,
+      "output_frames": 612,
+      "csv_sha256": "52094ce6ed403aa7313894ae82de61bc46b7f34cde835bfbb15b9aa18e07f017"
+    }
+  }
+}

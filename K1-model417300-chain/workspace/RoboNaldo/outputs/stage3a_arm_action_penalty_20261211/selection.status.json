@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "source_checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-10_09-56-41_k1_stage3a_joint_cleanup_5000/model_412300.pt",
+  "baseline_arm_joint_mae_rad": 1.3015508651733398,
+  "baseline_arm_limit_rate": 0.43944355085784315,
+  "selected_checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_417300.pt",
+  "selection_reason": "qualified_arm_improvement",
+  "minimum_contact_rate": 0.8,
+  "minimum_goal_success_rate": 0.7,
+  "minimum_arm_error_reduction": 0.15,
+  "minimum_arm_limit_reduction": 0.25,
+  "evaluations": [
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_413300.pt",
+      "arm_joint_mae_rad": 1.1336605548858643,
+      "arm_limit_rate": 0.37890305861928103,
+      "registered_contact_rate": 0.796875,
+      "goal_success_rate": 0.6875,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_414300.pt",
+      "arm_joint_mae_rad": 0.9914206862449646,
+      "arm_limit_rate": 0.3684544781454248,
+      "registered_contact_rate": 0.828125,
+      "goal_success_rate": 0.6875,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_415300.pt",
+      "arm_joint_mae_rad": 0.9550350308418274,
+      "arm_limit_rate": 0.3655471303104575,
+      "registered_contact_rate": 0.78125,
+      "goal_success_rate": 0.671875,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_416300.pt",
+      "arm_joint_mae_rad": 0.7907857298851013,
+      "arm_limit_rate": 0.3166296466503268,
+      "registered_contact_rate": 0.796875,
+      "goal_success_rate": 0.640625,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_417300.pt",
+      "arm_joint_mae_rad": 0.7004582285881042,
+      "arm_limit_rate": 0.3096532883986928,
+      "registered_contact_rate": 0.859375,
+      "goal_success_rate": 0.75,
+      "qualified": true
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_418300.pt",
+      "arm_joint_mae_rad": 0.6721211671829224,
+      "arm_limit_rate": 0.31118515114379086,
+      "registered_contact_rate": 0.71875,
+      "goal_success_rate": 0.640625,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_419300.pt",
+      "arm_joint_mae_rad": 0.6769724488258362,
+      "arm_limit_rate": 0.30890969669117646,
+      "registered_contact_rate": 0.765625,
+      "goal_success_rate": 0.703125,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_420300.pt",
+      "arm_joint_mae_rad": 0.6514766812324524,
+      "arm_limit_rate": 0.3213369332107843,
+      "registered_contact_rate": 0.734375,
+      "goal_success_rate": 0.625,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_421300.pt",
+      "arm_joint_mae_rad": 0.652841329574585,
+      "arm_limit_rate": 0.3093405330882353,
+      "registered_contact_rate": 0.75,
+      "goal_success_rate": 0.59375,
+      "qualified": false
+    },
+    {
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_422299.pt",
+      "arm_joint_mae_rad": 0.6693925857543945,
+      "arm_limit_rate": 0.3129340277777778,
+      "registered_contact_rate": 0.671875,
+      "goal_success_rate": 0.578125,
+      "qualified": false
+    }
+  ],
+  "updated_at_utc": "2026-12-11T08:58:19.754417+00:00"
+}

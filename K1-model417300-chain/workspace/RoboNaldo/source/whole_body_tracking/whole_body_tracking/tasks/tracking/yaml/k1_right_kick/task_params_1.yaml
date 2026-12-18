@@ -1,0 +1,8 @@
+inherits: right_kick/task_params_1.yaml
+main_foot_name: right_foot_link
+ball_init_state_pos: [0.17, 0.70, 0.12]
+static_ball_probability: 1.0
+init_pos_range: 0.03
+init_vel_range: 0.0
+init_yaw_range: 0.05
+rigid_num: 18

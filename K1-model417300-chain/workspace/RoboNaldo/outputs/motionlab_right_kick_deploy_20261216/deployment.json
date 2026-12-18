@@ -1,0 +1,8 @@
+{
+  "run": "robonaldo_k1_right_kick_417300_20261216",
+  "route": "/?run=robonaldo_k1_right_kick_417300_20261216&clip=k1_right_kick&checkpoint=ckpt_417300.pt&recording=bf59f5abdb60ac8e5664b126&scene=football&view=iso&autoplay=1",
+  "url": "http://127.0.0.1:8765/?run=robonaldo_k1_right_kick_417300_20261216&clip=k1_right_kick&checkpoint=ckpt_417300.pt&recording=bf59f5abdb60ac8e5664b126&scene=football&view=iso&autoplay=1",
+  "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_417300.pt",
+  "recording": "bf59f5abdb60ac8e5664b126",
+  "mode": "External policy inference in Isaac Lab / PhysX; recorded states rendered in MotionLab"
+}

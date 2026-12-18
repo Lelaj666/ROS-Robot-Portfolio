@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <meta name="description" content="Booster K1 动作仿真、关节遥测与 SuperMimic 训练分析平台">
+  <title>K1 MotionLab · 仿真与训练平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131c22'/%3E%3Cpath d='M18 14v36m2-17 24-19M20 33l25 17' stroke='%2376e5bf' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">{"imports":{"three":"/static/vendor/three.module.js"}}</script>
+  <script src="/static/vendor/echarts.min.js" defer></script>
+  <script type="module" src="/static/app.js?v=20261130-navigation-3d"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="K1 MotionLab 首页"><span class="brand-mark">K<span>1</span></span><span><b>MotionLab</b><small>K1 仿真与训练平台</small></span></a>
+    <span class="project-tag">训练框架读取中</span>
+    <div class="top-actions"><span id="connection" class="connection"><i></i>连接中</span><label class="sr-only" for="run-select">训练任务（北京时间）</label><select id="run-select" title="切换训练任务（时间为北京时间）"></select><button id="refresh" class="icon-button" title="立即刷新" aria-label="立即刷新">↻</button></div>
+  </header>
+  <main>
+    <section class="overview" aria-label="训练概况">
+      <div class="intro"><div class="eyebrow">ROBOT LEARNING WORKSPACE</div><h1>让每一步训练，都看得见<span>.</span></h1><p id="run-summary" aria-live="polite">正在读取训练名称与开始时间…</p><a id="locomotion-replay-link" class="secondary-button" href="/static/locomotion.html" hidden style="margin-top:16px">▶ 查看最终模型的三维执行回放 ↗</a></div>
+      <div class="run-state"><span id="run-badge" class="badge">读取训练状态</span><div id="progress-value">— <span>/ — iterations</span></div><div class="progress-track"><i id="progress-bar"></i></div><small id="run-detail">正在读取当前训练任务</small></div>
+    </section>
+    <section class="framework-workspace" aria-label="训练框架">
+      <div class="framework-switcher" id="framework-filter" role="group" aria-label="按训练框架筛选任务"></div>
+      <div class="framework-context"><span class="framework-caption">当前任务训练框架</span><span id="training-framework" class="framework-tag">读取中</span><span id="training-method" class="muted"></span><span id="task-reference" class="task-reference" hidden></span></div>
+    </section>
+    <section class="stats" aria-label="实时指标">
+      <article><span>动作库覆盖</span><strong id="stat-motions">—<em> motions</em></strong><small id="stat-coverage">等待采样信息</small><div class="stat-icon">◈</div></article>
+      <article><span>训练数据</span><strong id="stat-frames">—<em> frames</em></strong><small id="stat-duration">50 Hz 控制频率</small><div class="stat-icon">▥</div></article>
+      <article><span>训练回报</span><strong id="stat-return">—</strong><small>每回合归一化回报</small><div class="stat-icon">↗</div></article>
+      <article><span>评估回报</span><strong id="stat-eval">—</strong><small id="stat-eval-note">等待检查点评估</small><div class="stat-icon">◎</div></article>
+    </section>
+    <div class="workspace-bar">
+      <nav aria-label="工作区">
+        <button class="tab active" data-tab="simulation">◉ <span>仿真工作台</span></button>
+        <button class="tab" data-tab="training">⌁ <span>训练分析</span></button>
+        <button class="tab" id="navigation-tab" data-tab="navigation" hidden>⌖ <span>导航测试</span></button>
+        <button class="tab" data-tab="catalog">▦ <span>动作目录</span></button>
+        <a id="dataset-inspector-link" href="/datasets" class="dataset-nav-link">⌘ 数据集检查 ↗</a>
+      </nav>
+      <span id="updated" class="muted">每 5 秒同步训练数据</span>
+    </div>
+    <section id="simulation" class="tab-panel active">
+      <a href="/static/live-kick.html?view=iso" class="primary-button" style="display:inline-block;margin-bottom:18px">进入右脚踢球实时交互 · 改变球位与来球速度 ↗</a>
+      <section class="named-policies" aria-labelledby="named-policies-title">
+        <div class="named-policies-heading"><h2 id="named-policies-title">四个 .pt 模型回放</h2><span>动作模仿 · Isaac Lab / PhysX</span></div>
+        <p>点击模型即可播放对应检查点的真实执行；转向可在动作库切换左右方向。</p>
+        <nav class="named-policy-grid" aria-label="四个 .pt 模型">
+          <a class="named-policy-card" data-policy-run="ifi_k1_stage1_v4_walk_01" data-policy-checkpoint="ckpt_001999.pt" href="/?run=ifi_k1_stage1_v4_walk_01&amp;clip=lafan__walk1_subject1__01&amp;checkpoint=ckpt_001999.pt&amp;scene=lab&amp;view=iso&amp;tab=simulation#simulation"><span class="named-policy-title"><b>行走</b><span>v4</span></span><code>ifi_k1_walk_v4_base30000_ft2000.pt</code><small>▶ 查看模型执行</small></a>
+          <a class="named-policy-card" data-policy-run="ifi_k1_stage1_v4_turn_01" data-policy-checkpoint="ckpt_001999.pt" href="/?run=ifi_k1_stage1_v4_turn_01&amp;clip=lafan__directional__left_turn__05&amp;checkpoint=ckpt_001999.pt&amp;scene=lab&amp;view=iso&amp;tab=simulation#simulation"><span class="named-policy-title"><b>转向</b><span>v4 · 左 / 右</span></span><code>ifi_k1_turn_v4_base30000_ft2000.pt</code><small>▶ 查看模型执行</small></a>
+          <a class="named-policy-card" data-policy-run="ifi_k1_stage1_v5_native_ready_right_kick_01" data-policy-checkpoint="ckpt_001999.pt" href="/?run=ifi_k1_stage1_v5_native_ready_right_kick_01&amp;clip=k1basic__soccer_kick_left_leg_1&amp;checkpoint=ckpt_001999.pt&amp;scene=lab&amp;view=iso&amp;tab=simulation#simulation"><span class="named-policy-title"><b>右脚踢球</b><span>v5</span></span><code>ifi_k1_right_kick_v5_base30000_ft2000.pt</code><small>▶ 查看模型执行</small></a>
+          <a class="named-policy-card" data-policy-run="ifi_k1_stage1_v6_forward_left_kick_01" data-policy-checkpoint="ckpt_000999.pt" href="/?run=ifi_k1_stage1_v6_forward_left_kick_01&amp;clip=k1basic__soccer_kick_left_leg_1__mirror&amp;checkpoint=ckpt_000999.pt&amp;scene=lab&amp;view=iso&amp;tab=simulation#simulation"><span class="named-policy-title"><b>左脚踢球</b><span>v6</span></span><code>ifi_k1_left_kick_v6_base30000_ft2000_fix1000.pt</code><small>▶ 查看模型执行</small></a>
+        </nav>
+      </section>
+      <div class="sim-layout">
+        <aside class="panel library-panel"><div class="panel-heading"><h2>动作库</h2><span id="motion-count" class="count">—</span></div><div class="search-wrap"><span>⌕</span><input id="motion-search" type="search" placeholder="搜索动作、来源或分类…" aria-label="搜索动作"><kbd>/</kbd></div><div class="filter-pills" id="source-filter"><button class="active" data-source="all">全部</button><button data-source="g1">G1 来源</button><button data-source="t1">T1 来源</button><button data-source="k1">K1 来源</button></div><div class="library-categories"><label class="sr-only" for="motion-group">动作大类</label><select id="motion-group" aria-label="动作大类"><option value="all">全部大类</option></select><label class="sr-only" for="motion-type">动作类型</label><select id="motion-type" aria-label="动作类型"><option value="all">全部类型</option></select></div><div id="motion-list" class="motion-list" role="listbox" aria-label="动作列表"><div class="empty">正在加载动作库…</div></div><div class="library-footer"><i class="dot"></i>统一 K1 模型 · 22 DOF</div></aside>
+        <section class="panel viewport-panel"><div class="viewer-toolbar"><div><h2 id="clip-title">选择一个动作</h2><span id="clip-subtitle" class="muted">Booster K1 · 三维回放</span></div><span id="mode-badge" class="badge subtle">参考动作</span></div><div id="viewport"><div id="scene-loading" class="scene-loading"><span class="spinner"></span>正在加载 K1 三维模型</div><div class="scene-top"><div class="scene-label"><i class="dot"></i><span id="scene-mode">REFERENCE MOTION</span></div><div class="view-buttons"><button data-view="iso" class="active">透视</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="field" title="切换到足球场俯瞰地图">俯瞰</button><button id="reset-camera" title="复位视角" aria-label="复位视角">⌖</button></div></div><div class="scene-info"><span><i class="legend-dot mint"></i><span id="solid-label">K1 参考动作</span></span><span id="ghost-legend" hidden><i class="legend-dot purple"></i>参考动作</span></div><div class="scene-hint">单球门训练半场 12 × 9 m · 拖动旋转 · 滚轮缩放 · 右键平移 · 点击关节查看</div><div class="scene-coordinates">Z ↑ <span>Y ↙</span> X ↘</div><div id="pose-readout" class="pose-readout">ROOT HEIGHT <b>—</b></div></div><div class="field-controls"><label>场景 <select id="scene-select" aria-label="仿真场景"><option value="football" selected>足球训练场</option><option value="lab">动作实验室</option></select></label><div id="field-options"><label>障碍 <select id="obstacle-layout" aria-label="障碍物布局"><option value="basic">基础绕障</option><option value="empty" selected>空场</option><option value="slalom">连续绕桩</option></select></label><label>球 X <input id="ball-x" type="number" value="3.5" min="-6" max="6" step="0.1" aria-label="足球初始 X 坐标"></label><label>Y <input id="ball-y" type="number" value="0" min="-4.5" max="4.5" step="0.1" aria-label="足球初始 Y 坐标"></label><span>m</span></div><span id="football-status">场景预览 · 足球静置</span></div><div class="view-settings"><label><input id="follow-root" type="checkbox" checked>跟随机器人</label><label><input id="show-ghost" type="checkbox" checked>参考虚影</label><label><input id="side-by-side" type="checkbox">并排对比</label><label><input id="show-path" type="checkbox" checked>根轨迹</label><span class="spacer"></span><span>50 Hz <i class="dot"></i></span></div><div class="playback"><div class="transport"><button id="prev-frame" class="icon-button" aria-label="上一帧" title="上一帧">Ⅰ‹</button><button id="play" class="play-button" aria-label="播放" title="播放 / 暂停（空格）">▶</button><button id="next-frame" class="icon-button" aria-label="下一帧" title="下一帧">›Ⅰ</button><span id="play-time" class="mono">0.00 <span>/ 0.00 s</span></span><select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option></select><button id="loop" class="icon-button active" aria-label="循环播放" title="循环播放">↻</button></div><input id="timeline" type="range" min="0" max="1" value="0" step="1" aria-label="动作时间轴"><div class="timeline-labels"><span id="frame-label">FRAME 0 / 0</span><span id="result-label">参考轨迹 · 尚未执行模型仿真</span></div></div><div class="policy-bar"><div><b>训练策略回放</b><small id="record-note">选择动作后自动载入已预录效果</small></div><select id="checkpoint-select" aria-label="模型检查点"><option value="latest">等待首个检查点</option></select><button id="record-policy" class="primary-button">运行模型仿真 <span>↗</span></button><button id="delete-replay" class="text-button" title="只删除当前动作、当前检查点的策略回放">删除本动作回放</button><button id="reference-mode" class="text-button" hidden>返回参考动作</button></div></section>
+        <aside class="panel joints-panel"><div class="panel-heading"><h2>关节遥测</h2><select id="angle-unit" aria-label="角度单位"><option value="deg">° / °/s</option><option value="rad">rad / rad/s</option></select></div><div class="joint-description"><i class="dot"></i><span id="joint-source-label">参考动作 · 22 个关节</span></div><div class="joint-header"><span>关节名称</span><span id="q-label">角度 °</span><span id="qd-label">速度 °/s</span></div><div id="joint-list" class="joint-list"></div><div class="joint-footer"><span><i class="legend-dot mint"></i>当前播放帧</span><span id="joint-error-label">选择关节查看曲线</span></div></aside>
+      </div>
+      <section class="panel joint-chart-panel"><div class="panel-heading"><div><h2>关节时序 <span class="separator">/</span> <span id="selected-joint-name">左髋 · 俯仰</span></h2><p id="joint-chart-note">点击右侧关节或三维模型，联动查看对应曲线</p></div><div class="chart-actions"><div class="segmented" id="joint-metric"><button class="active" data-metric="q">角度</button><button data-metric="qd">角速度</button><button data-metric="error">跟踪误差</button></div><button id="export-joints" class="secondary-button">↓ 导出关节 CSV</button></div></div><div id="joint-chart" class="joint-chart"></div></section>
+    </section>
+    <section id="training" class="tab-panel"><div class="section-heading"><div><h2>训练表现</h2><p id="training-context">直接读取当前任务的训练与评估日志，自动同步。</p></div><div class="chart-actions"><div id="curve-axis" class="segmented"><button class="active" data-axis="iteration">迭代次数</button><button data-axis="time">训练时长</button></div><a id="export-train" class="secondary-button" href="#">↓ 导出训练 CSV</a></div></div><div id="training-charts" class="training-grid"></div><div class="data-note"><i class="dot"></i><span id="training-data-note">训练回报与独立评估使用不同采样方式，评估结果按检查点展示。曲线支持悬浮查看数值与拖动缩放。</span></div></section>
+    <section id="navigation" class="tab-panel" aria-labelledby="navigation-title">
+      <div class="section-heading navigation-heading">
+        <div><h2 id="navigation-title">K1 接近球导航测试</h2><p id="navigation-source">正在读取 Isaac Lab 试验数据…</p></div>
+        <label class="navigation-picker">试验 <select id="navigation-trial" disabled></select></label>
+      </div>
+      <div id="navigation-error" class="empty" role="status" hidden></div>
+      <div id="navigation-content" hidden>
+        <div id="navigation-totals" class="navigation-totals" aria-label="总体结果"></div>
+        <div class="navigation-layout">
+          <section class="panel navigation-map">
+            <div class="panel-heading">
+              <div><h2 id="navigation-view-title">机器人三维回放</h2><p id="navigation-orbit-hint">拖动旋转 · 滚轮缩放</p></div>
+              <div class="chart-actions"><button type="button" class="secondary-button" id="navigation-reset-camera">重置视角</button><select id="navigation-view" aria-label="导航回放视图"><option value="robot">三维机器人</option><option value="track">俯视轨迹</option><option value="field">俯视全场</option></select></div>
+            </div>
+            <div id="navigation-robot-view"><div id="navigation-pose-message" class="scene-loading" role="status">正在载入机器人姿态…</div></div>
+            <canvas id="navigation-canvas" role="img" aria-label="按时间播放机器人、足球和起脚站位的俯视位置" hidden></canvas>
+            <div class="navigation-legend"><span><i class="legend-dot"></i>机器人与轨迹</span><span><i class="legend-dot"></i>足球</span><span><i class="legend-dot"></i>起脚站位</span></div>
+            <div class="navigation-transport">
+              <button type="button" id="navigation-play" class="primary-button">播放</button>
+              <div class="navigation-timeline"><label class="sr-only" for="navigation-time">导航回放时间</label><input id="navigation-time" type="range" min="0" step="1" value="0" aria-valuetext="0.00 秒"><output id="navigation-clock" class="mono" for="navigation-time"></output></div>
+              <select id="navigation-speed" aria-label="导航回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </div>
+          </section>
+          <aside class="panel navigation-trial-details">
+            <div class="panel-heading"><div><h2 id="navigation-trial-title"></h2><p id="navigation-trial-cohort"></p></div><span id="navigation-outcome" class="badge"></span></div>
+            <dl class="navigation-readings">
+              <div><dt>距起脚站位</dt><dd id="navigation-distance"></dd></div>
+              <div><dt>朝向误差</dt><dd id="navigation-yaw"></dd></div>
+              <div><dt>稳定保持</dt><dd id="navigation-hold"></dd></div>
+              <div><dt>当前参考</dt><dd id="navigation-mode"></dd></div>
+            </dl>
+            <dl class="navigation-readings navigation-trial-summary">
+              <div><dt>起始距离</dt><dd id="navigation-start"></dd></div>
+              <div><dt>最近距离</dt><dd id="navigation-closest"></dd></div>
+              <div><dt>球的最终位移</dt><dd id="navigation-ball-move"></dd></div>
+            </dl>
+            <p class="navigation-criterion">停稳要求在站位 7 厘米、朝向约 7° 内连续保持 2 秒，并满足姿态、速度与球位条件。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="catalog" class="tab-panel">
+      <div class="section-heading"><div><h2>动作分类目录</h2><p id="catalog-summary">正在读取全部动作的类型与训练状态。</p></div><div id="catalog-scope" class="segmented"><button class="active" data-scope="all">全部动作</button><button data-scope="current">当前任务</button></div></div>
+      <div id="category-summary" class="category-summary" aria-label="动作分类统计"></div>
+      <div class="catalog-filters"><div class="search-wrap catalog-search"><span>⌕</span><input id="catalog-search" type="search" placeholder="搜索动作、框架、类别…" aria-label="搜索动作目录"></div><label class="sr-only" for="catalog-framework">目录训练框架</label><select id="catalog-framework" aria-label="目录训练框架"><option value="all">全部训练框架</option></select><label class="sr-only" for="catalog-group">目录大类</label><select id="catalog-group" aria-label="目录大类"></select><label class="sr-only" for="catalog-type">目录类型</label><select id="catalog-type" aria-label="目录类型"></select><label class="sr-only" for="catalog-status">训练状态筛选</label><select id="catalog-status" aria-label="训练状态筛选"><option value="all">全部训练状态</option><option value="trained">已参与训练</option><option value="reference">参考动作待训练</option></select><button id="catalog-clear" class="text-button">清除筛选</button><span id="catalog-filtered-count" class="muted"></span></div>
+      <div class="panel table-scroll"><table><thead><tr><th>动作 / 来源文件</th><th>分类 / 方向</th><th>训练框架 / 任务</th><th>训练状态</th><th>动作来源</th><th>时长</th><th>帧数</th><th>采样步数</th><th>评估回报</th><th>操作</th></tr></thead><tbody id="catalog-body"></tbody></table></div>
+      <div class="data-note">同一动作在不同训练框架下的结果分别保留；“动作来源”指原始机器人或数据，“训练框架”指实际运行训练的项目。“已参与训练”不代表已掌握技能。</div>
+    </section>
+    <footer><span><b>K1 MotionLab</b> <span class="footer-sep">/</span> 本地仿真工作区</span><span>Booster K1 · 22 DOF · SuperMimic</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Bounded 2a refinement: reachable centre-line ground target.
+# The existing 0.5 m success criterion is retained.
+inherits: k1_right_kick/task_legs_params_1.yaml
+target_pos_range:
+  x: [0.0, 0.0]
+  y: [3.12, 3.12]
+  z: [0.12, 0.12]
+start_time_sampling_fraction: 0.0
+# The loader replaces this entire block, so preserve K1 leg/foot/arm settings.
+reward_overrides:
+  motion:
+    motion_global_anchor_pos:
+      weight: 1.0
+      params:
+        std: 0.2
+    motion_global_anchor_ori:
+      weight: 0.5
+    motion_body_pos:
+      params:
+        std: 0.2
+    motion_leg_joint_pos:
+      weight: 2.0
+      params:
+        std: 0.35
+    motion_feet_pos:
+      weight: 2.0
+      params:
+        std: 0.1
+  regularization:
+    action_rate_l2:
+      weight: 0.0
+    joint_target_rate_l2:
+      weight: -0.5
+    arm_default_pose:
+      weight: 0.0
+  goal:
+    error_ball_to_target:
+      params:
+        std: 1.0
+    goal_reward_burst:
+      weight: 2.0
+    ball_velocity:
+      weight: 0.1
+    ball_contact_orientation:
+      weight: 3.2
+      params:
+        negative_scale: 1.0

@@ -1,0 +1,29 @@
+# Stage 1a: emphasize the K1 kick leg and support foot; retain the same action
+# mapping, motor gains, motion data and failure thresholds as the baseline.
+inherits: k1_right_kick/tracking_params.yaml
+reward_overrides:
+  motion:
+    motion_global_anchor_pos:
+      weight: 1.0
+      params:
+        std: 0.2
+    motion_global_anchor_ori:
+      weight: 0.5
+    motion_body_pos:
+      params:
+        std: 0.2
+    motion_leg_joint_pos:
+      weight: 2.0
+      params:
+        std: 0.35
+    motion_feet_pos:
+      weight: 2.0
+      params:
+        std: 0.1
+  regularization:
+    action_rate_l2:
+      weight: 0.0
+    joint_target_rate_l2:
+      weight: -0.5
+    arm_default_pose:
+      weight: 0.0

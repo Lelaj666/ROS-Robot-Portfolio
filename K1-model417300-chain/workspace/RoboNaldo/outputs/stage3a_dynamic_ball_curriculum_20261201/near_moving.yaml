@@ -1,0 +1,169 @@
+stage: task
+motion_weight: 0.7
+goal_weight: 1.0
+reg_weight: 0.2
+goal_reward_burst_steps: 10
+goal_reset_delay_steps: 300
+shot_success_threshold: 0.5
+shot_valid_steps: 500
+start_time_sampling_fraction: 0.0
+init_pos_range: 0.12
+init_vel_range: 0.05
+init_pos_z_bound: 0.0
+init_vel_z_range: 0.0
+init_yaw_range: 0.15
+static_ball_probability: 0.4
+stand_still_env_ratio: 0.0
+lidar_stale_probability: 0.0
+ball_init_state_pos:
+- 0.17
+- 0.9
+- 0.12
+ball_init_state_vel:
+- 0.0
+- 0.0
+- 0.0
+std_difficulty_multiplier: 1.0
+rigid_num: 18
+use_rough_terrain: false
+main_foot_name: right_foot_link
+velocity_range:
+  x:
+  - -1
+  - 1
+  y:
+  - -0.5
+  - 0.5
+  z:
+  - -0.2
+  - 0.2
+  roll:
+  - -0.52
+  - 0.52
+  pitch:
+  - -0.52
+  - 0.52
+  yaw:
+  - -0.78
+  - 0.78
+critic_frame_index: 250
+adapt_motion_flag: true
+jump_flag: false
+use_ontime_ball_reset: false
+critical_frame_adaptive_sampling: false
+critical_frame_sampling_window: 0
+anchor_xy_offset:
+- 0.0
+- 0.0
+threshold_r: 0.2
+threshold_t: 0.4
+lambda_factor: 0.7
+reward_overrides:
+  motion:
+    motion_global_anchor_pos:
+      weight: 1.0
+      params:
+        std: 0.2
+    motion_global_anchor_ori:
+      weight: 0.5
+    motion_body_pos:
+      params:
+        std: 0.2
+    motion_leg_joint_pos:
+      weight: 2.0
+      params:
+        std: 0.35
+    motion_feet_pos:
+      weight: 1.5
+      params:
+        std: 0.1
+  regularization:
+    action_rate_l2:
+      weight: -0.005
+    joint_target_rate_l2:
+      weight: -0.25
+    arm_default_pose:
+      weight: 0.0
+    unstable_penalty:
+      weight: -0.2
+      params:
+        start_after_critic_steps: 15
+        tilt_scale: 2.0
+  goal:
+    error_ball_to_target:
+      params:
+        std: 1.0
+      weight: 0.0
+    goal_reward_burst:
+      weight: 0.0
+    ball_velocity:
+      weight: 0.0
+    ball_contact_orientation:
+      weight: 1.2
+      params:
+        negative_scale: 1.0
+    ball_over_line:
+      weight: 0.0
+    ball_loft:
+      weight: 300.0
+      params:
+        target_clearance: 1.2
+        target_progress_weight: 0.8
+        target_distance_scale: 3.0
+        launch_speed_weight: 1.0
+        launch_speed_target: 10.0
+        goal_width: 2.0
+        goal_center_x: 0.0
+        goal_height: 1.5
+        goal_min_clearance: 0.1
+        goal_score_weight: 3.0
+        goal_range_weight: 1.2
+    robot_ball_contact:
+      weight: 2.0
+    robot_feet_ball_distance:
+      weight: 4.0
+      params:
+        std: 0.8
+    robot_com_ball_distance:
+      weight: 3.0
+      params:
+        std: 0.8
+    robot_head_torso_ball_distance:
+      weight: 2.0
+      params:
+        std: 0.8
+    cmd_velocity_tracking:
+      weight: 2.0
+      params:
+        max_vel: 0.7
+        std: 0.5
+termination_overrides:
+  anchor_pos:
+    threshold: 0.5
+  ee_body_pos:
+    threshold:
+      left_ankle_roll_link: 0.65
+      right_ankle_roll_link: 0.65
+      left_wrist_yaw_link: 0.55
+      right_wrist_yaw_link: 0.55
+  self_collision: false
+target_pos_range:
+  x:
+  - -0.35
+  - 0.35
+  y:
+  - 5.5
+  - 5.5
+  z:
+  - 0.55
+  - 0.95
+ball_vertical_velocity_range:
+- 0.0
+- 0.0
+goal_mouth:
+  center_x: 0.0
+  width: 2.0
+  height: 1.5
+  min_clearance: 0.1
+joint_default_pos_perturbation: 0.02
+ee_termination_reward_threshold: 0.65

@@ -1,0 +1,15 @@
+inherits: right_kick/tracking_params.yaml
+main_foot_name: right_foot_link
+ball_init_state_pos: [0.17, 0.70, 0.12]
+init_yaw_range: 0.1
+rigid_num: 18
+termination_overrides:
+  anchor_pos:
+    threshold: 0.2
+  ee_body_pos:
+    threshold:
+      left_foot_link: 0.2
+      right_foot_link: 0.2
+      left_hand_link: 0.25
+      right_hand_link: 0.25
+  self_collision: false

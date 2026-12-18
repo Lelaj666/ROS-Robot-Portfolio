@@ -1,0 +1,41 @@
+{
+  "source_robot": "g1",
+  "quaternion_order": "wxyz",
+  "source_fk_max_position_error": 5.157525557741849e-07,
+  "source_joint_order": "isaaclab_breadth_first",
+  "source_body_indices": [
+    0,
+    9,
+    4,
+    10,
+    18,
+    5,
+    11,
+    19,
+    16,
+    22,
+    28,
+    17,
+    23,
+    29
+  ],
+  "source_fps": 50.0,
+  "target_fps": 50.0,
+  "output_frames": 612,
+  "fps": 50.0,
+  "source_file": "Motion Dataset/Unitree G1/right_kick.npz",
+  "source_sha256": "7bddff4e9339349b1fb7522a293dd89b457a8a55409871e94b01910cbcdfaba2",
+  "config_id": "03754b8a53273170a1834c5b62e4493419dd6a8897e2a2033482ec40d3c8e7a7",
+  "retarget_metrics": {
+    "root_scale": 0.6969935876350274,
+    "position_rmse_m": 0.024124404415488243,
+    "max_root_ik_adjustment_m": 0.06375422328710556,
+    "foot_position_rmse_m": 0.001587073551490903,
+    "hand_position_rmse_m": 0.01478640828281641,
+    "max_position_error_m": 0.12084412574768066,
+    "max_rate_limit_adjustment_rad": 0.0,
+    "minimum_sole_height_m": 0.0020000003278255463,
+    "max_joint_speed_rad_s": 23.928630828857422,
+    "max_ground_correction_m": 0.02732454612851143
+  }
+}

@@ -1,0 +1,8 @@
+# Controlled Stage 2b candidate. Activate only after contact/target validation.
+# Inherit the K1 Stage 2a reward block intact: the YAML loader merges top-level
+# keys only, so repeating reward_overrides here would replace that entire block.
+inherits: k1_right_kick/task_legs_params_1.yaml
+init_pos_range: 0.12
+init_yaw_range: 0.15
+start_time_sampling_fraction: 0.0
+goal_reset_delay_steps: 300

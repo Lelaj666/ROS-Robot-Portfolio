@@ -1,0 +1,151 @@
+{
+  "version": "natural_standing_smoothed_v2",
+  "motions": [
+    {
+      "id": "g1__right_kick__bf0641c744bd",
+      "name": "right_kick",
+      "dataset_id": "motion_dataset_g1",
+      "dataset_label": "Motion Dataset · G1",
+      "source_robot": "g1",
+      "source_file": "Motion Dataset/Unitree G1/right_kick.npz",
+      "source_metadata": {
+        "source_robot": "g1",
+        "quaternion_order": "wxyz",
+        "source_fk_max_position_error": 5.157525557741849e-07,
+        "source_joint_order": "isaaclab_breadth_first",
+        "source_body_indices": [
+          0,
+          9,
+          4,
+          10,
+          18,
+          5,
+          11,
+          19,
+          16,
+          22,
+          28,
+          17,
+          23,
+          29
+        ],
+        "source_fps": 50.0,
+        "target_fps": 50.0,
+        "output_frames": 612,
+        "fps": 50,
+        "source_file": "Motion Dataset/Unitree G1/right_kick.npz",
+        "source_sha256": "7bddff4e9339349b1fb7522a293dd89b457a8a55409871e94b01910cbcdfaba2",
+        "config_id": "03754b8a53273170a1834c5b62e4493419dd6a8897e2a2033482ec40d3c8e7a7",
+        "retarget_metrics": {
+          "root_scale": 0.6969935876350274,
+          "position_rmse_m": 0.024124404415488243,
+          "max_root_ik_adjustment_m": 0.06375422328710556,
+          "foot_position_rmse_m": 0.001587073551490903,
+          "hand_position_rmse_m": 0.01478640828281641,
+          "max_position_error_m": 0.12084412574768066,
+          "max_rate_limit_adjustment_rad": 0.0,
+          "minimum_sole_height_m": 0.0020000003278255463,
+          "max_joint_speed_rad_s": 23.928630828857422,
+          "max_ground_correction_m": 0.02732454612851143
+        },
+        "source_library": "/workspace/supermimic_vibed/data/k1_datasets_all",
+        "csv_sha256": "11bb40cca8b71101ddef3d5848d61355eb1ab936e302818892037ec1c99bed83",
+        "motion_file": "g1__right_kick__bf0641c744bd.npz",
+        "origin_run": "k1_distill_stage1",
+        "validation": {
+          "frames": 612,
+          "fps": 50.0,
+          "max_hard_limit_excess_rad": 0.0,
+          "npz_sha256": "613797904a013d6f96d512942cc3e0351ffa9252c31282fe9eb95008b0747517"
+        },
+        "display_name": "right_kick"
+      },
+      "origin_run": "ifi_k1_motionlab_all",
+      "before_csv": "/workspace/IFI_BOOSTER_MIMIC/booster_assets-main/motions/K1/motionlab/g1__right_kick__bf0641c744bd.csv",
+      "corrected_csv": "/workspace/supermimic_vibed/data/k1_natural_standing_v1/g1__right_kick__bf0641c744bd.csv",
+      "weights_file": "/workspace/supermimic_vibed/data/k1_natural_standing_v1/g1__right_kick__bf0641c744bd.standing.npy",
+      "frames": 612,
+      "fps": 50.0,
+      "category": "踢球与传球 / 一般踢球",
+      "augmentation": "none",
+      "before_csv_sha256": "11bb40cca8b71101ddef3d5848d61355eb1ab936e302818892037ec1c99bed83",
+      "csv_sha256": "d1830a1535ab3b91e1c4abb20713e10b9b44d75f4133ceb83c34ea970d8e6eaf",
+      "correction": {
+        "version": "natural_standing_arms_v1",
+        "quiet_standing_frames": 267,
+        "corrected_frames": 221,
+        "full_rest_frames": 168,
+        "max_arm_change_rad": 0.99684006,
+        "max_arm_speed_rad_s": 23.928629999999995,
+        "root_head_legs_unchanged": true,
+        "moving_frames_unchanged": true,
+        "neutral_joints_rad": {
+          "ALeft_Shoulder_Pitch": 0.0,
+          "Left_Shoulder_Roll": -1.35,
+          "Left_Elbow_Pitch": 0.0,
+          "Left_Elbow_Yaw": 0.0,
+          "ARight_Shoulder_Pitch": 0.0,
+          "Right_Shoulder_Roll": 1.35,
+          "Right_Elbow_Pitch": 0.0,
+          "Right_Elbow_Yaw": 0.0
+        },
+        "standing_minimum_seconds": 0.4,
+        "transition_seconds": 0.45
+      },
+      "smoothed_csv": "/workspace/supermimic_vibed/data/k1_natural_standing_smoothed_v2/g1__right_kick__bf0641c744bd.csv",
+      "smoothing_input_sha256": "058d17ef8586a99b34b83e76dc59b06fdb527277e66ee26f2c11990fd8c6922f",
+      "smoothing": {
+        "version": "natural_standing_smoothed_v2",
+        "method": "symmetric_gaussian_guarded",
+        "sigma_seconds": 0.02,
+        "radius_seconds": 0.06,
+        "strength": 1.0,
+        "strength_min": 0.5,
+        "strength_max": 1.0,
+        "geometry_adaptation_iterations": 1,
+        "frames": 612,
+        "fps": 50.0,
+        "duration_preserved": true,
+        "endpoint_poses_preserved": true,
+        "standing_arm_plateaus_preserved": true,
+        "joint_roughness_before": {
+          "acceleration_rms": 18.214951206574973,
+          "jerk_rms": 1005.5148453656868
+        },
+        "joint_roughness_after": {
+          "acceleration_rms": 15.270654517576057,
+          "jerk_rms": 743.4388436483138
+        },
+        "max_joint_change_rad": 0.04034859279373482,
+        "max_root_translation_change_m": 0.002580221148713114,
+        "max_root_rotation_change_rad": 0.0076975282587186215,
+        "max_motor_velocity_ratio": 0.656243745808643,
+        "geometry": [
+          {
+            "model": "motionlab_k1",
+            "checked_frames": 612,
+            "max_foot_displacement_m": 0.005386127529317545,
+            "max_stance_foot_displacement_m": 0.0023091170822183813,
+            "max_stance_sole_height_change_m": 0.0007790702109656614,
+            "max_stance_foot_rotation_rad": 0.008270959348963727,
+            "max_added_self_penetration_m": 0.0,
+            "violating_frames": [],
+            "passed": true
+          },
+          {
+            "model": "ifi_k1",
+            "checked_frames": 612,
+            "max_foot_displacement_m": 0.005386127529317545,
+            "max_stance_foot_displacement_m": 0.0023091170822183813,
+            "max_stance_sole_height_change_m": 0.0007670122090480749,
+            "max_stance_foot_rotation_rad": 0.008270959348963727,
+            "max_added_self_penetration_m": 0.00013382697047671296,
+            "violating_frames": [],
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "extraction_note": "Filtered catalog containing only the reference consumed by model_417300 ancestry."
+}

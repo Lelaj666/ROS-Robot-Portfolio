@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "baseline": {
+    "arm_error": 0.7004582285881042,
+    "arm_limit_rate": 0.3096532883986928,
+    "arm_speed_rms": 2.39418625831604,
+    "leg_error": 0.17370156943798065
+  },
+  "selected_checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-11_01-23-20_k1_stage3a_arm_action_penalty_10000/model_417300.pt",
+  "selection_reason": "source_retained",
+  "evaluations": [
+    {
+      "arm_error": 0.6622756719589233,
+      "arm_limit_rate": 0.30827461192810457,
+      "arm_speed_rms": 2.3640527725219727,
+      "leg_error": 0.17552749812602997,
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-15_06-54-00_k1_right_kick_natural_20261215/model_417800.pt",
+      "report": "/workspace/RoboNaldo/logs/k1_validation/k1_right_kick_natural_20261215/model_417800.json",
+      "goal_success_rate": 0.234375,
+      "contact_rate": 0.578125,
+      "qualified": false
+    },
+    {
+      "arm_error": 0.7176798582077026,
+      "arm_limit_rate": 0.3063151041666667,
+      "arm_speed_rms": 2.340531349182129,
+      "leg_error": 0.17320550978183746,
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-15_06-54-00_k1_right_kick_natural_20261215/model_418300.pt",
+      "report": "/workspace/RoboNaldo/logs/k1_validation/k1_right_kick_natural_20261215/model_418300.json",
+      "goal_success_rate": 0.75,
+      "contact_rate": 0.796875,
+      "qualified": false
+    },
+    {
+      "arm_error": 0.7546489238739014,
+      "arm_limit_rate": 0.29822495404411764,
+      "arm_speed_rms": 2.3221018314361572,
+      "leg_error": 0.17289885878562927,
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-15_06-54-00_k1_right_kick_natural_20261215/model_418800.pt",
+      "report": "/workspace/RoboNaldo/logs/k1_validation/k1_right_kick_natural_20261215/model_418800.json",
+      "goal_success_rate": 0.640625,
+      "contact_rate": 0.703125,
+      "qualified": false
+    },
+    {
+      "arm_error": 0.8339301943778992,
+      "arm_limit_rate": 0.29597822201797386,
+      "arm_speed_rms": 2.388066053390503,
+      "leg_error": 0.1770029366016388,
+      "checkpoint": "/workspace/RoboNaldo/logs/rsl_rl/k1_flat/2026-12-15_06-54-00_k1_right_kick_natural_20261215/model_419299.pt",
+      "report": "/workspace/RoboNaldo/logs/k1_validation/k1_right_kick_natural_20261215/model_419299.json",
+      "goal_success_rate": 0.640625,
+      "contact_rate": 0.75,
+      "qualified": false
+    }
+  ],
+  "training_record": "/workspace/RoboNaldo/outputs/k1_right_kick_natural_20261215/training.json",
+  "limitation": "64 environments, seed 123. Numerical selection needs visual review.",
+  "video_status": "failed"
+}

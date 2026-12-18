@@ -1,0 +1,44 @@
+{
+  "url": "http://127.0.0.1:8765/?run=robonaldo_k1_right_kick_417300_deploy_20261216&clip=k1_right_kick&checkpoint=ckpt_417300.pt&scene=football&view=iso&autoplay=1",
+  "errors": [],
+  "frames": 612,
+  "backend": "Isaac Lab / PhysX",
+  "ballFrames": 612,
+  "joints": 22,
+  "scene": "football",
+  "field": {
+    "ball_mass": 0.41,
+    "ball_radius": 0.115,
+    "ball_x": 2.40211820602417,
+    "ball_y": -0.6411503553390503,
+    "center_circle_radius": 1.2,
+    "corner_arc_radius": 0.3,
+    "flag_height": 1,
+    "goal_area_depth": 0.8,
+    "goal_area_width": 3.8,
+    "goal_centers": [
+      [
+        5.5,
+        -0.0,
+        0
+      ]
+    ],
+    "goal_depth": 1,
+    "goal_height": 1.5,
+    "goal_width": 2,
+    "half_field": true,
+    "layout": "empty",
+    "length": 11,
+    "line_width": 0.05,
+    "obstacles": [],
+    "penalty_arc_radius": 1.2,
+    "penalty_area_depth": 2,
+    "penalty_area_width": 5,
+    "penalty_spot_distance": 1.5,
+    "post_radius": 0.04,
+    "units": "m",
+    "version": 2,
+    "width": 9
+  },
+  "bodyFrames": 612
+}

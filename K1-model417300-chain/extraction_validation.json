@@ -1,0 +1,24 @@
+{
+  "run_count": 37,
+  "checkpoint_count": 37,
+  "verified_source_hash_edges": 21,
+  "source_reference_sha256": "7bddff4e9339349b1fb7522a293dd89b457a8a55409871e94b01910cbcdfaba2",
+  "final_checkpoint_sha256": "cb920f6564e0d618e7eef5636b3f24a1a71eb9b7d43d30ce23a9ba2a09bbca6d",
+  "warnings": [],
+  "original_training_json_missing_runs": [
+    "2026-11-05_08-58-52_k1_stage1",
+    "2026-11-05_09-15-53_k1_stage1"
+  ],
+  "extracted_file_count": 1255,
+  "checkpoint_files": 38,
+  "unique_ancestor_checkpoints": 37,
+  "stage_segments": {
+    "1a": 9,
+    "2a": 5,
+    "2b": 10,
+    "3a": 13
+  },
+  "raw_payload_bytes": 5920428347,
+  "verified_single_motion_inventories": true,
+  "verified_no_unrelated_checkpoints": true
+}

@@ -1,0 +1,59 @@
+# Airborne-first random-target stage: suppress persistent ground-roll goal shortcuts.
+inherits: k1_right_kick/task_legs_params_loft_random.yaml
+target_pos_range:
+  x:
+  - -1.5
+  - 1.5
+  y:
+  - 2.5
+  - 4.5
+  z:
+  - 0.2
+  - 0.4
+reward_overrides:
+  motion:
+    motion_global_anchor_pos:
+      weight: 1.0
+      params:
+        std: 0.2
+    motion_global_anchor_ori:
+      weight: 0.5
+    motion_body_pos:
+      params:
+        std: 0.2
+    motion_leg_joint_pos:
+      weight: 2.0
+      params:
+        std: 0.35
+    motion_feet_pos:
+      weight: 2.0
+      params:
+        std: 0.1
+  regularization:
+    action_rate_l2:
+      weight: 0.0
+    joint_target_rate_l2:
+      weight: -0.5
+    arm_default_pose:
+      weight: 0.0
+  goal:
+    error_ball_to_target:
+      params:
+        std: 1.0
+      weight: 0.0
+    goal_reward_burst:
+      weight: 0.0
+    ball_velocity:
+      weight: 0.0
+    ball_contact_orientation:
+      weight: 0.8
+      params:
+        negative_scale: 1.0
+    ball_over_line:
+      weight: 0.0
+    ball_loft:
+      weight: 300.0
+      params:
+        target_clearance: 0.15
+    robot_ball_contact:
+      weight: 1.0

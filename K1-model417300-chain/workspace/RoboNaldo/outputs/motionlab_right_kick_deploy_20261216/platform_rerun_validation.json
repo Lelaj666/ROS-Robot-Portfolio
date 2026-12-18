@@ -1,0 +1,46 @@
+{
+  "status": {
+    "checkpoint": "ckpt_417300.pt",
+    "clip": "k1_right_kick",
+    "id": "938b664c1353b951f7d9c5f4",
+    "run": "robonaldo_k1_right_kick_417300_deploy_20261216",
+    "started_at": 1797384447.1298494,
+    "status": "ready"
+  },
+  "frames": 612,
+  "return": 182.61709992727265,
+  "recorded_trial": {
+    "ball_metrics": {
+      "aimed_lift_success": true,
+      "airborne_goal_success": true,
+      "best_airborne_goal_distance_m": 0.25479862093925476,
+      "best_goal_distance_m": 0.25479862093925476,
+      "goal_line_success": true,
+      "goal_success": true,
+      "initial_ball_speed_mps": 0.9293237924575806,
+      "launch_direction_error_deg": 0.4387946208856731,
+      "lift_success": true,
+      "max_ball_displacement_m": 29.4687557220459,
+      "max_consecutive_airborne_s": 1.52,
+      "measured_foot_contact": false,
+      "measured_foot_contact_history": true,
+      "peak_ball_bottom_clearance_m": 0.7788210511207581,
+      "peak_ball_center_height_after_contact_m": 0.893821051120758,
+      "peak_ball_speed_mps": 5.933615207672119,
+      "peak_launch_upward_speed_mps": 3.8754401206970215,
+      "registered_contact": true
+    },
+    "completed_remaining_motion": true,
+    "duration_s": 12.24,
+    "env_id": 0,
+    "start_frame": 0,
+    "steps": 612,
+    "terminal_ee_height_errors_m": {
+      "left_foot_link": 0.054730772972106934,
+      "left_hand_link": 0.01200169324874878,
+      "right_foot_link": 0.05003456771373749,
+      "right_hand_link": 0.05213052034378052
+    },
+    "termination_reasons": []
+  }
+}

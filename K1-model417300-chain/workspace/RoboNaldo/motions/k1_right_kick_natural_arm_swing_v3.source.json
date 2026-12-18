@@ -1,0 +1,14 @@
+{
+  "source_npz": "/workspace/supermimic_vibed/data/k1_natural_arm_swing_v3/g1__right_kick__bf0641c744bd.npz",
+  "source_npz_sha256": "cf56d76ab850010e2f21d0b2c32b827e0f48ec7f5afe8334bca9b44df0ff2195",
+  "source_csv": "/workspace/supermimic_vibed/data/k1_natural_arm_swing_v3/g1__right_kick__bf0641c744bd.csv",
+  "source_csv_sha256": "4b26f78f639ed38c568984aed553e8db9f2ba0ac35a2e88ffc07ea11bd00c1c7",
+  "training_motion": "/workspace/RoboNaldo/motions/k1_right_kick_natural_arm_swing_v3.npz",
+  "training_motion_sha256": "ec372d979c50130d0c3bc1bd0e3bf72a321ad2b3fab7d440abfb95f727120647",
+  "frames": 612,
+  "fps": 50.0,
+  "joint_trajectory_preserved_exactly": true,
+  "root_position_max_diff_m": 1.1920928955078125e-07,
+  "csv_npz_joint_max_diff_rad": 5.9544997377258824e-08,
+  "conversion": "Named-column reorder, Isaac FK verification/rebake, COM linear velocities and world angular velocities; no IK or smoothing"
+}
