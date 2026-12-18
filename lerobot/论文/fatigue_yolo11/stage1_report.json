@@ -1,0 +1,71 @@
+{
+  "task": "stage 1: preserved YOLO11n model, image and real in-car video detection",
+  "video_run": "/workspace/fatigue_yolo11/runs/predictions/1-FemaleNoGlasses_20261124T063423Z_53116b56",
+  "source_record": "/workspace/fatigue_yolo11/samples/yawdd/source.json",
+  "config": "/workspace/fatigue_yolo11/configs/inference.yaml",
+  "prediction_script": "/workspace/fatigue_yolo11/predict_media.py",
+  "image_run": "/workspace/fatigue_yolo11/runs/predictions/YawDD20230106_195446-436_jpg.rf.537bd431df168c728f8d29fcd2a32381_20261124T063031Z_2bada678",
+  "video_summary": {
+    "frames_processed": 2741,
+    "frames_with_detections": 104,
+    "unknown_frames": 2637,
+    "boxes_per_class": {
+      "closed_mouth": 89,
+      "open_mouth": 15
+    },
+    "predict_fps": 112.24336135307011,
+    "model_forward_fps": 149.39946352254628,
+    "processing_fps": 80.68381161484815,
+    "processing_seconds": 33.97211838583462,
+    "fps_definition": "predict_fps includes YOLO pre/inference/post and CPU box export, including first-call setup; processing_fps also includes decode, render, trace and encoding",
+    "artifact": "/workspace/fatigue_yolo11/runs/predictions/1-FemaleNoGlasses_20261124T063423Z_53116b56/annotated.mp4",
+    "artifact_sha256": "24b2618629ced3fa1efa8d336ff0be271f57ff4f4cd57ac00afb7dd82f3bdf7a",
+    "output_verification": {
+      "decoded_frames": 2741,
+      "fps": 30.00030000300003,
+      "width": 640,
+      "height": 544,
+      "codec": "h264",
+      "duration_s": 91.365753
+    },
+    "partial_clip": false
+  },
+  "verification": {
+    "passed": true,
+    "checks": [
+      "all records refer to the same run",
+      "box coordinates valid in source frame",
+      "class mapping matches best.pt",
+      "class totals agree with per-frame trace",
+      "confidence respects configuration",
+      "empty detections remain UNKNOWN",
+      "every annotated video frame decodes and matches trace count",
+      "frame indexes contiguous from zero",
+      "one trace record per processed frame",
+      "original best.pt unchanged",
+      "run completed successfully",
+      "source hash matches",
+      "stage 1 makes no fatigue or yawn decisions",
+      "valid class ID",
+      "video timestamps strictly increasing",
+      "visualization hash matches"
+    ],
+    "frames": 2741,
+    "boxes_per_class": {
+      "closed_mouth": 89,
+      "open_mouth": 15
+    }
+  },
+  "box_presence_frame_fraction": 0.0379423568040861,
+  "observations": [
+    "Severe missed detections on this footage: no eye boxes at confidence 0.50.",
+    "No frame ground truth; detection accuracy and fatigue accuracy are not measured.",
+    "No assumption of train/test independence for YawDD source.",
+    "No retraining or fatigue/yawn decision logic implemented in stage 1."
+  ],
+  "inspection_frames": [
+    "/workspace/fatigue_yolo11/runs/predictions/1-FemaleNoGlasses_20261124T063423Z_53116b56/inspection_frame_000000.jpg",
+    "/workspace/fatigue_yolo11/runs/predictions/1-FemaleNoGlasses_20261124T063423Z_53116b56/inspection_frame_000003.jpg",
+    "/workspace/fatigue_yolo11/runs/predictions/1-FemaleNoGlasses_20261124T063423Z_53116b56/inspection_frame_000882.jpg"
+  ]
+}

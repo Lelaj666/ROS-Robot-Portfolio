@@ -1,0 +1,15 @@
+# Paths are relative to the fatigue_yolo11 project directory.
+weights: runs/yolo11n_fatigue/weights/best.pt
+expected_weights_sha256: c3c27d46cb3f4c0d4ca8858aa1d6a7f023d47d4da2e8b03614ce50054eed44f3
+expected_classes: [closed_eye, closed_mouth, open_eye, open_mouth]
+inference:
+  image_size: 640
+  confidence: 0.50
+  nms_iou: 0.70
+  device: auto
+  max_detections: 100
+video:
+  crf: 20
+  preset: veryfast
+  preview_frames: 6
+output_root: runs/predictions

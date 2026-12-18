@@ -1,0 +1,66 @@
+{
+  "run_dir": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261124T073540Z_7c5fe0ab",
+  "passed": true,
+  "checks": {
+    "completed": true,
+    "same_frame_count": true,
+    "contiguous_frames": true,
+    "timestamps_increasing": true,
+    "unknown_never_counted_as_closed": true,
+    "perclos_bounded": true,
+    "unique_events": true,
+    "events_reference_source": true,
+    "no_confirmed_yawn_claim": true,
+    "no_unmeasured_false_alarm_claim": true,
+    "model_unchanged": true,
+    "code_snapshots_match": true,
+    "all_video_frames_decoded": true
+  },
+  "controlled_tests": {
+    "run": 19,
+    "failures": 0,
+    "errors": 0
+  },
+  "actual_video_summary": {
+    "frames": 2741,
+    "duration_s": 91.33242,
+    "state_frames": {
+      "NORMAL": 2069,
+      "UNKNOWN": 672
+    },
+    "maximum_continuous_closed_s": 0.06666600000000145,
+    "maximum_mouth_open_s": 8.599913999999998,
+    "observed_valid_eye_s": 60.799392000000026,
+    "unknown_or_transition_eye_s": 30.53302799999997,
+    "yawn_candidate_count": 0,
+    "confirmed_yawn_count": null,
+    "alarm_count": 0,
+    "alarm_times_s": [],
+    "alarm_active_at_end": false,
+    "event_counts": {
+      "STATE_CHANGED": 465,
+      "MOUTH_OPEN_STARTED": 61,
+      "MOUTH_OPEN_ENDED": 61,
+      "EYE_CLOSURE_STARTED": 11,
+      "EYE_CLOSURE_ENDED": 11,
+      "SESSION_ENDED": 1
+    },
+    "false_alarm_count": null,
+    "ground_truth_available": false,
+    "maximum_ready_perclos_proxy": 0,
+    "replay_processing_seconds": 10.169959129067138,
+    "replay_processing_fps": 269.5192738942132,
+    "model_inference_rerun": false,
+    "note": "Replay FPS is not YOLO inference FPS; no annotated fatigue ground truth",
+    "video": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261124T073540Z_7c5fe0ab/fatigue_overlay.mp4",
+    "video_verification": {
+      "decoded_frames": 2741,
+      "fps": 30.00030000300003,
+      "width": 640,
+      "height": 752,
+      "codec": "h264",
+      "duration_s": 91.365753
+    }
+  },
+  "unknown_frame_fraction": 0.2451659978110179
+}

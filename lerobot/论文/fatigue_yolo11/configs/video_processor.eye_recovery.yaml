@@ -1,0 +1,13 @@
+detection_config: configs/inference.eye_recovery.yaml
+fatigue_config: configs/fatigue.yaml
+output_root: runs/video_processing
+runtime:
+  opencv_threads: 2
+  fps_window_frames: 60
+  progress_every_frames: 300
+  save_preview_frames:
+  - 0
+  - 301
+  - 882
+  - 1170
+  - 2192

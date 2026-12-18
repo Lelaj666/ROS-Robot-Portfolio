@@ -1,0 +1,153 @@
+{
+  "module": "Driver face-guided spatial eye/mouth detection and filtering",
+  "status": "completed_and_runtime_verified",
+  "run_dir": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b",
+  "config": "/workspace/fatigue_yolo11/configs/inference.face_guided.yaml",
+  "summary": {
+    "frames_processed": 2741,
+    "frames_with_detections": 2741,
+    "frames_with_eye_boxes": 2737,
+    "frames_with_mouth_boxes": 2691,
+    "unknown_frames": 0,
+    "boxes_per_class": {
+      "open_eye": 4705,
+      "closed_mouth": 1828,
+      "open_mouth": 863,
+      "closed_eye": 106
+    },
+    "predict_fps": 33.797124505374896,
+    "model_inference_frames": 2741,
+    "model_forward_fps": 146.3609574889871,
+    "processing_fps": 30.084924637744216,
+    "processing_seconds": 91.10875406884588,
+    "fps_definition": "predict_fps includes YOLO pre/inference/post and CPU box export, including first-call setup; processing_fps also includes decode, render, trace and encoding",
+    "artifact": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b/annotated.mp4",
+    "artifact_sha256": "ea222a8f1b3dc2d160bac1dd9b9a7533ca13449d3fd172ceae018170a73c6b82",
+    "output_verification": {
+      "decoded_frames": 2741,
+      "fps": 30.00030000300003,
+      "width": 640,
+      "height": 544,
+      "codec": "h264",
+      "duration_s": 91.365753
+    },
+    "partial_clip": false,
+    "face_guidance": {
+      "frames_with_driver_face": 2741,
+      "face_unknown_frames": 0,
+      "rejected_candidates_by_reason": {
+        "ambiguous_open_closed_state": 50,
+        "not_near_mouth_landmark": 1111,
+        "duplicate_or_weaker_slot_candidate": 18,
+        "outside_driver_face": 557
+      }
+    }
+  },
+  "verification": {
+    "passed": true,
+    "checks": [
+      "all records refer to the same run",
+      "at most one accepted box per eye or mouth slot",
+      "box coordinates valid in source frame",
+      "class mapping matches best.pt",
+      "class totals agree with per-frame trace",
+      "confidence respects configuration",
+      "empty detections remain UNKNOWN",
+      "every annotated video frame decodes and matches trace count",
+      "every candidate decision includes a reason",
+      "every raw candidate has a traceable decision",
+      "face localization model unchanged",
+      "frame indexes contiguous from zero",
+      "missing or ambiguous eye/mouth slots remain UNKNOWN",
+      "one trace record per processed frame",
+      "original best.pt unchanged",
+      "raw candidate IDs complete",
+      "rendered detections agree with accepted candidate decisions",
+      "run completed successfully",
+      "runtime code snapshot hash matches",
+      "source hash matches",
+      "stage 1 makes no fatigue or yawn decisions",
+      "valid class ID",
+      "video timestamps strictly increasing",
+      "visualization hash matches"
+    ],
+    "frames": 2741,
+    "boxes_per_class": {
+      "open_eye": 4705,
+      "closed_mouth": 1828,
+      "open_mouth": 863,
+      "closed_eye": 106
+    }
+  },
+  "regression_cases_passed": 9,
+  "best_pt_unchanged": true,
+  "face_model_unchanged": true,
+  "two_eye_slot_frames": 2074,
+  "reported_frame_1170": {
+    "accepted": [
+      {
+        "class_id": 2,
+        "class_name": "open_eye",
+        "confidence": 0.8527251482009888,
+        "xyxy": [
+          252.0269012451172,
+          188.6727294921875,
+          301.81573486328125,
+          219.74444580078125
+        ],
+        "candidate_id": 0,
+        "slot": "image_left_eye"
+      },
+      {
+        "class_id": 1,
+        "class_name": "closed_mouth",
+        "confidence": 0.7984414100646973,
+        "xyxy": [
+          275.1124572753906,
+          262.89532470703125,
+          346.4422607421875,
+          299.91815185546875
+        ],
+        "candidate_id": 1,
+        "slot": "mouth"
+      },
+      {
+        "class_id": 2,
+        "class_name": "open_eye",
+        "confidence": 0.7319164872169495,
+        "xyxy": [
+          321.2000732421875,
+          191.32159423828125,
+          381.107421875,
+          224.53953552246094
+        ],
+        "candidate_id": 2,
+        "slot": "image_right_eye"
+      }
+    ],
+    "rejected": [
+      {
+        "class_id": 3,
+        "class_name": "open_mouth",
+        "confidence": 0.5617368817329407,
+        "xyxy": [
+          297.8560485839844,
+          301.9167785644531,
+          405.88616943359375,
+          359.0
+        ],
+        "candidate_id": 3,
+        "decision": "rejected",
+        "reason": "outside_driver_face",
+        "slot": null
+      }
+    ]
+  },
+  "comparison_image": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b/collar_before_after.jpg",
+  "scope": "Spatial candidate filtering only; no PERCLOS, duration, yawn or fatigue judgments",
+  "limitations": [
+    "No annotated video ground truth; candidate rejection counts are not measured false-positive rates.",
+    "Camera-specific driver search region and geometric parameters require calibration.",
+    "Eye/mouth classes can still be wrong; temporal analyzer not implemented here."
+  ]
+}

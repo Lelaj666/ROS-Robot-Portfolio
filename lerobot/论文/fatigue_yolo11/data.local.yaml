@@ -1,0 +1,10 @@
+path: /workspace/Fatigue_VisibleLight.v3-aug.yolov11
+train: train/images
+val: valid/images
+names:
+- closed_eye
+- closed_mouth
+- open_eye
+- open_mouth
+nc: 4
+test: test/images

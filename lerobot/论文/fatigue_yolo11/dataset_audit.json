@@ -1,0 +1,74 @@
+{
+  "dataset": "/workspace/Fatigue_VisibleLight.v3-aug.yolov11",
+  "names": [
+    "closed_eye",
+    "closed_mouth",
+    "open_eye",
+    "open_mouth"
+  ],
+  "splits": {
+    "train": {
+      "images": 5022,
+      "objects_per_class": {
+        "0": 2748,
+        "1": 4123,
+        "2": 10309,
+        "3": 2015
+      },
+      "missing_labels": 0,
+      "empty_labels": 146,
+      "invalid_labels": 0,
+      "corrupt_images": 0,
+      "missing_examples": [],
+      "empty_examples": [
+        "YawDD20230106_195701-186_jpg.rf.649cb37e276f95fe90992dac95aeec15.jpg",
+        "YawDD20230106_195714-982_jpg.rf.76a6a1af8100098233af114d9a048d77.jpg",
+        "YawDD20230106_195715-982_jpg.rf.39a55feb5f883e056c144b439baea52d.jpg",
+        "YawDD20230106_195720-979_jpg.rf.7bc6264f196314b8688bfb8a4e0a9199.jpg",
+        "YawDD20230106_195727-327_jpg.rf.ae99cd5d58f61b8728e1e393bb69ab0b.jpg",
+        "YawDD20230106_195735-441_jpg.rf.d8a7ec355cde67c60af6d51e6bbf541b.jpg",
+        "YawDD20230106_195736-937_jpg.rf.6f5313f9fc7227ca8b88e55e54b5db5e.jpg",
+        "YawDD20230106_195736-937_jpg.rf.96bc0e584043e306e51090f953fb25d2.jpg",
+        "YawDD20230106_195738-106_jpg.rf.08246be5f43984bc92a8d30023758798.jpg",
+        "YawDD20230106_195738-106_jpg.rf.8f37af333f36609101408eccc99dfd45.jpg"
+      ],
+      "invalid_examples": [],
+      "corrupt_examples": []
+    },
+    "valid": {
+      "images": 203,
+      "objects_per_class": {
+        "0": 74,
+        "1": 123,
+        "2": 278,
+        "3": 64
+      },
+      "missing_labels": 0,
+      "empty_labels": 0,
+      "invalid_labels": 0,
+      "corrupt_images": 0,
+      "missing_examples": [],
+      "empty_examples": [],
+      "invalid_examples": [],
+      "corrupt_examples": []
+    },
+    "test": {
+      "images": 102,
+      "objects_per_class": {
+        "0": 48,
+        "1": 57,
+        "2": 122,
+        "3": 39
+      },
+      "missing_labels": 0,
+      "empty_labels": 0,
+      "invalid_labels": 0,
+      "corrupt_images": 0,
+      "missing_examples": [],
+      "empty_examples": [],
+      "invalid_examples": [],
+      "corrupt_examples": []
+    }
+  },
+  "problems": []
+}

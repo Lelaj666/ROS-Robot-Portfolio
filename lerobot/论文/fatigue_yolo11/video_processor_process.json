@@ -1,0 +1,14 @@
+{
+  "pid": 374520,
+  "started_at_utc": "2026-12-02T01:24:11.723216+00:00",
+  "command": [
+    "/workspace/envs/yolo11-fatigue/bin/python",
+    "-u",
+    "/workspace/fatigue_yolo11/video_processor.py",
+    "--source",
+    "/workspace/fatigue_yolo11/samples/yawdd/YawDD dataset/Dash/Female/1-FemaleNoGlasses.avi",
+    "--device",
+    "3"
+  ],
+  "log": "/workspace/fatigue_yolo11/video_processor_full.log"
+}

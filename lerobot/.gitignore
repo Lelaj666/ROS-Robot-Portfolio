@@ -1,0 +1,30 @@
+# Python environments, pip caches and build artifacts
+.venv/
+**/.venv/
+pip-*/
+**/pip-*/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.thesis/
+**/.thesis/
+.runtime_deps/
+**/.runtime_deps/
+.ultralytics/
+**/.ultralytics/
+*.whl
+*.lib
+*.pyd
+*.pyi
+
+# Training / runtime artifacts
+**/runs/
+**/weights/
+**/models/
+**/previews/
+**/video/
+**/samples/
+**/annotations/
+*.log
+
+# Large raw datasets are tracked via Git LFS (see .gitattributes).

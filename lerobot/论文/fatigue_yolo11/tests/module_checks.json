@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "modified/mismatched weights rejected before inference",
+    "invalid confidence rejected",
+    "blank input remains UNKNOWN with no closed-eye or fatigue inference"
+  ],
+  "blank_run": "/workspace/fatigue_yolo11/runs/module_checks/blank_20261124T063606Z_a4b48205"
+}

@@ -1,0 +1,25 @@
+# Initial thesis experiment settings, not calibrated decision thresholds.
+schema_version: 2
+timing:
+  maximum_sample_gap_s: 0.20
+observation:
+  minimum_confidence: 0.50
+  eye_aggregation: both_eyes_agree
+perclos:
+  window_s: 60.0
+  minimum_valid_s: 10.0
+  minimum_valid_fraction: 0.60
+  minimum_slow_closure_s: 0.40
+  warning_fraction: 0.15
+  fatigue_fraction: 0.30
+  recovery_fraction: 0.10
+eyes:
+  warning_closed_s: 1.0
+  fatigue_closed_s: 2.0
+mouth:
+  # User-defined rule: strictly more than 2 seconds, once per opening episode.
+  yawn_open_s: 2.0
+  yawn_alone_triggers_fatigue: false
+alarm:
+  cooldown_s: 30.0
+  recovery_confirm_s: 3.0

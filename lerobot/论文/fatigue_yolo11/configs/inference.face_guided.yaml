@@ -1,0 +1,37 @@
+# Same best.pt; YuNet only localizes the driver face before eye/mouth inference.
+weights: runs/yolo11n_fatigue/weights/best.pt
+expected_weights_sha256: c3c27d46cb3f4c0d4ca8858aa1d6a7f023d47d4da2e8b03614ce50054eed44f3
+expected_classes: [closed_eye, closed_mouth, open_eye, open_mouth]
+inference:
+  image_size: 800
+  confidence: 0.50
+  nms_iou: 0.70
+  device: auto
+  max_detections: 100
+face_guidance:
+  enabled: true
+  model: models/face_detection_yunet_2023mar.onnx
+  expected_sha256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+  score_threshold: 0.80
+  nms_iou: 0.30
+  top_k: 5000
+  detector_max_side: 640
+  minimum_face_pixels: 60
+  # Normalized region containing the driver's face; calibrate for each camera.
+  driver_search_region: [0.20, 0.05, 0.85, 0.95]
+  initial_face_area_ratio: 1.5
+  minimum_track_iou: 0.20
+  crop_padding: 0.18
+  face_boundary_margin: 0.10
+  minimum_inside_fraction: 0.65
+  # Spatial gates relative to the face and eye-to-eye landmark distance.
+  eye_center_y_range: [0.15, 0.65]
+  mouth_center_y_range: [0.50, 1.05]
+  eye_anchor_distance: 0.55
+  mouth_anchor_distance: 0.65
+  state_confidence_margin: 0.12
+video:
+  crf: 20
+  preset: veryfast
+  preview_frames: 6
+output_root: runs/predictions_face_guided

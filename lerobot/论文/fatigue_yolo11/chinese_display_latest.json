@@ -1,0 +1,27 @@
+{
+  "locale": "zh-CN",
+  "passed": true,
+  "run_dir": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261125T030204Z_08b113aa",
+  "controlled_tests_passed": 25,
+  "frames": 2741,
+  "rule": "连续有效张嘴严格超过 2 秒，立即判定一次；同一张嘴区间只计一次",
+  "yawn_count": 3,
+  "yawn_detection_times_s": [
+    27.33306,
+    55.83277500000001,
+    80.565861
+  ],
+  "opening_start_times_s": [
+    25.299747,
+    53.799462000000005,
+    78.532548
+  ],
+  "all_video_frames_decoded": true,
+  "eye_metrics_and_alarm_rules_unchanged": true,
+  "best_pt_unchanged": true,
+  "source_code_hashes_verified": true,
+  "video": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261125T030204Z_08b113aa/fatigue_overlay.mp4",
+  "preview": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261125T030204Z_08b113aa/frame_000882.jpg",
+  "event_log": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261125T030204Z_08b113aa/events.jsonl",
+  "metrics_csv": "/workspace/fatigue_yolo11/runs/fatigue_analysis/20261125T030204Z_08b113aa/metrics.csv"
+}

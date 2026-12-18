@@ -1,0 +1,21 @@
+{
+  "pid": 187041,
+  "started_at_utc": "20261106T092755Z",
+  "command": [
+    "/workspace/envs/yolo11-fatigue/bin/python",
+    "-u",
+    "/workspace/fatigue_yolo11/train.py",
+    "--device",
+    "2",
+    "--epochs",
+    "100",
+    "--imgsz",
+    "640",
+    "--batch",
+    "32",
+    "--workers",
+    "0"
+  ],
+  "log": "/workspace/fatigue_yolo11/train.log",
+  "expected_run_dir": "/workspace/fatigue_yolo11/runs/yolo11n_fatigue"
+}

@@ -1,0 +1,6 @@
+{
+  "run_dir": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b",
+  "video": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b/annotated.mp4",
+  "comparison": "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b/collar_before_after.jpg",
+  "report": "/workspace/fatigue_yolo11/face_guidance_report.json"
+}

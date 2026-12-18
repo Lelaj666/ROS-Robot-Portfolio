@@ -1,0 +1,49 @@
+{
+  "model": {
+    "weights": "weights/best.pt",
+    "confidence": 0.35,
+    "iou": 0.45,
+    "image_size": 640,
+    "device": "cpu",
+    "classes": {
+      "open_eye": "open_eye",
+      "closed_eye": "closed_eye",
+      "open_mouth": "open_mouth",
+      "closed_mouth": "closed_mouth"
+    }
+  },
+  "capture": {
+    "source": 0,
+    "video_fps_override": null
+  },
+  "aggregation": {
+    "driver_roi": [0.0, 0.0, 1.0, 1.0],
+    "min_eye_detections": 1,
+    "max_eye_detections": 2,
+    "max_mouth_detections": 1
+  },
+  "metrics": {
+    "window_seconds": 60.0,
+    "max_sample_gap_seconds": 0.5,
+    "blink_min_seconds": 0.08,
+    "blink_max_seconds": 0.8,
+    "yawn_min_seconds": 1.5
+  },
+  "fatigue": {
+    "closure_warning_seconds": 1.5,
+    "closure_severe_seconds": 2.5,
+    "perclos_warning": 0.25,
+    "perclos_severe": 0.4,
+    "min_valid_eye_seconds": 10.0,
+    "min_eye_coverage": 0.6,
+    "yawn_warning_count": 3,
+    "recovery_seconds": 3.0
+  },
+  "output": {
+    "directory": "runs",
+    "display": true,
+    "save_video": false,
+    "video_fps": 20.0,
+    "beep": false
+  }
+}

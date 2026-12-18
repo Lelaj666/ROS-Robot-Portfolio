@@ -1,0 +1,13 @@
+{
+  "pid": 509105,
+  "started_at_utc": "2026-11-24T09:40:56.303043+00:00",
+  "log": "/workspace/fatigue_yolo11/chinese_render.log",
+  "command": [
+    "/workspace/envs/yolo11-fatigue/bin/python",
+    "-u",
+    "/workspace/fatigue_yolo11/analyze_trace.py",
+    "--detection-run",
+    "/workspace/fatigue_yolo11/runs/predictions_face_guided/1-FemaleNoGlasses_20261124T071047Z_c0b2b09b",
+    "--render-video"
+  ]
+}
